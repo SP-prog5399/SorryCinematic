@@ -1,0 +1,142 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(
+        circle at center,
+        #321326,
+        #100915 55%,
+        #030308
+    );
+    color: white;
+    font-family: Georgia, serif;
+}
+
+.scene {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 90%;
+    max-width: 500px;
+    animation: appear 2s ease;
+}
+
+.intro {
+    color: #e6a1b5;
+    letter-spacing: 5px;
+    font-size: 10px;
+    margin-bottom: 35px;
+}
+
+h1 {
+    font-size: clamp(32px, 9vw, 48px);
+    font-weight: normal;
+    text-shadow: 0 0 25px #ff527a;
+    margin-bottom: 20px;
+    transition: opacity .5s;
+}
+
+#submessage {
+    color: #d4c1cc;
+    line-height: 1.8;
+    min-height: 50px;
+}
+
+.heart-container {
+    margin: 40px 0;
+}
+
+.heart, .big-heart {
+    color: #ff315d;
+    font-size: 85px;
+    animation: heartbeat 1.5s infinite;
+    filter: drop-shadow(0 0 25px #ff174f);
+}
+
+button {
+    background: transparent;
+    border: 1px solid #ff6688;
+    color: white;
+    padding: 14px 32px;
+    border-radius: 40px;
+    font-size: 14px;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+button:active {
+    background: #ff315d;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    background-image: radial-gradient(
+        white 1px, transparent 1px
+    );
+    background-size: 55px 55px;
+    opacity: .2;
+    animation: moveStars 30s linear infinite;
+}
+
+.hidden {
+    display: none;
+}
+
+#finalScene {
+    animation: appear 2s ease;
+}
+
+.big-heart {
+    font-size: 130px;
+    margin-bottom: 20px;
+}
+
+.signature {
+    color: #ff9db4;
+    margin-top: 25px;
+    letter-spacing: 2px;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes moveStars {
+    to { transform: translateY(-100px); }
+}
+
+.float-heart {
+    position: fixed;
+    color: #ff4777;
+    pointer-events: none;
+    z-index: 10;
+    animation: floatUp 1.5s forwards;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-130px) scale(1.8);
+        opacity: 0;
+    }
+}
